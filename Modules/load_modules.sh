@@ -48,6 +48,15 @@ Karolina_modules() {
 }
 export -f Karolina_modules
 
+Barbora2_modules() {
+    module purge
+    module load HDF5/1.14.6-gompi-2025b
+    module load FFTW/3.3.10-GCC-14.3.0
+    export FC=mpifort
+    export CC=mpicc
+}
+export -f Barbora2_modules
+
 
 ### Python modules
 Curta_python_modules() {
@@ -82,6 +91,14 @@ Karolina_python_modules() {
 }
 export -f Karolina_python_modules
 
+Barbora2_python_modules() {
+    module use /mnt/proj3/open-34-87/modules/mma_python/modules/all # this path needs to be specified to point to the installation of the modules
+    module purge
+    module load h5py
+    module load multiprocess
+}
+export -f Barbora2_python_modules
+
 ### Load cmake, MPI, HDF5, FFTW/MKL
 load_modules() {
     if [ "$HPC" == "Curta" ] 
@@ -99,6 +116,9 @@ load_modules() {
     elif [ "$HPC" == "Karolina" ]
     then
         Karolina_modules
+    elif [ "$HPC" == "Barbora2" ]
+    then
+        Barbora2_modules
     fi
 
 }
@@ -120,6 +140,9 @@ load_python_modules() {
     elif [ "$HPC" == "Karolina" ]
     then
         Karolina_python_modules
+    elif [ "$HPC" == "Barbora2" ]
+    then
+        Barbora2_python_modules
     fi
 
 

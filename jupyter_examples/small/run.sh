@@ -13,4 +13,4 @@ python3 $TDSE_1D_PYTHON/prepare_TDSE_Nz.py                  # add correct number
 mpirun -n 4 --allow-run-as-root $TDSE_1D_BUILD/TDSE.e       # run TDSE
 python3 $TDSE_1D_PYTHON/merge.py                            # merge TDSE results
 python3 $HANKEL_HOME/Hankel_long_medium_parallel_cluster.py         # run Hankel
-python3 $HANKEL_HOME/copy_results_tom_main.py                       # copy Hankel results to main file
+python3 $HANKEL_HOME/copy_results_to_main.py                       # copy Hankel results to main file

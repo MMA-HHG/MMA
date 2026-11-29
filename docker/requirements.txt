@@ -4,6 +4,8 @@ scipy==1.11.3
 h5py==3.10.0
 matplotlib==3.8.3
 multiprocess==0.70.17
+pytest>=8.0.0
+git-annex>=10.0
 
 # Jupyter interface
 jupyter==1.0.0
@@ -16,3 +18,6 @@ variable-inspector==1.3.0
 
 # MMA input helper
 git+https://github.com/vabekjan/universal_input.git@pipable#egg=create_universal_HDF5
+
+# AI-support tools (ai/ai_signposts.py, ai/check_ai_layer.py)
+PyYAML==6.0.2
