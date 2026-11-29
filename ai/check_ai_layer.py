@@ -46,6 +46,8 @@ CODE_SPAN = re.compile(r"`([^`\n]+)`")
 LINK = re.compile(r"!?\[[^\]\n]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 FENCE = re.compile(r"^\s*(```|~~~)")
 HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
+# An HTML anchor such as <a id="running-tests"></a> or <a name="...">.
+HTML_ANCHOR = re.compile(r"<a\s[^>]*?(?<![\w-])(?:id|name)\s*=\s*[\"']([^\"']+)[\"']", re.IGNORECASE)
 NOT_A_PATH = set("<>*$~{}@=|…")
 # A skill reference: "the skill `mma-io`" or "skills `mma-a`, `mma-b` and `mma-c`".
 SKILL_REFERENCE = re.compile(r"\bskills?\s+((?:`[^`\n]+`(?:\s*(?:,|and|or)\s*)?)+)", re.IGNORECASE)
@@ -105,13 +107,17 @@ _anchor_cache = {}
 
 
 def anchors(path):
+    """Link targets in a Markdown file: GitHub-style heading anchors and HTML anchors."""
     if path not in _anchor_cache:
         seen, result = {}, set()
-        for heading in headings(read(path)):
+        text = read(path)
+        for heading in headings(text):
             slug = slugify(heading)
             count = seen.get(slug, 0)
             result.add(slug if count == 0 else f"{slug}-{count}")
             seen[slug] = count + 1
+        for _, line in outside_fences(text):
+            result.update(anchor.lower() for anchor in HTML_ANCHOR.findall(line))
         _anchor_cache[path] = result
     return _anchor_cache[path]
 

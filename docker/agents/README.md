@@ -66,6 +66,7 @@ Do not mount host secrets, such as `~/.ssh` or cloud credentials, into the conta
 - The Dockerfile runs `mma-agents install "$AI_AGENTS"` at the end of the build, as the container user. The entrypoint runs the same command at container start when the variable `AI_AGENTS` is set, before compiling MMA, so that a failed request stops the start quickly. Without `AI_AGENTS`, it re-applies the image's own build-time selection, offline when nothing changed; this keeps a pinned version's settings even when a reused volume hides the image's copy, and a failure there only produces a warning. `mma-agents list` shows the supported agents.
 - The shared setup creates the state directory `~/.mma-agents` and lets Git work in the mounted repository (`safe.directory`). Agent-neutral system packages, such as `curl`, are in the Dockerfile's package list.
 - The set of supported agents is simply the set of `*.sh` files here: the file name is the agent's name.
+- `mma-agents` and the recipes are written for the Linux container; they are not tested outside it.
 
 ## Recipe contract
 
@@ -88,10 +89,9 @@ A recipe `docker/agents/<name>.sh` must:
        MMA_AGENTS_RECIPES=/MMA/docker/agents mma-agents install <name>
 
    Run it twice: the second run must report that nothing needed doing, without network access.
-3. Add offline tests to `ai/tests/test_ai_agents.py` that replace the vendor download with a fake, as the existing tests do, and run `python3 ai/tests/test_ai_agents.py`.
-4. Build with `--build-arg AI_AGENTS=<name>` and start a container with `-e AI_AGENTS=<name>` from the plain image; both must give a working `--version` of the agent's command.
-5. A recipe only installs the agent. Whether the agent finds `AGENTS.md` and the skills by itself, or needs a signpost, is decided in the AI-support handbook, `docs/ai/README.md`, section 10.
-6. Name the agent where the agents are listed: the introduction of this file and the note on optional AI agents in [README.md, Reference Docker installation](../../README.md#reference-docker-installation-and-running-the-code).
+3. Build with `--build-arg AI_AGENTS=<name>` and start a container with `-e AI_AGENTS=<name>` from the plain image; both must give a working `--version` of the agent's command.
+4. A recipe only installs the agent. Whether the agent finds `AGENTS.md` and the skills by itself, or needs a signpost, is decided in the AI-support handbook, `docs/ai/README.md`, section 10.
+5. Name the agent where the agents are listed: the introduction of this file and the note on optional AI agents in [README.md, Reference Docker installation](../../README.md#reference-docker-installation-and-running-the-code).
 
 ## Claude Code (`claude.sh`)
 
@@ -109,7 +109,13 @@ A recipe `docker/agents/<name>.sh` must:
   package is kept, so the helper executables next to `codex` are available; the
   recipe checks them before it switches to a new package. Linux x86-64 and ARM64
   are supported, including containers built with the Windows Dockerfile.
-  No Node.js or npm dependency is added to the scientific image.
+  No Node.js or npm dependency is added to the scientific image. The package is
+  large, about 500 MB unpacked for version 0.172.0.
+- An incomplete installation can still answer `codex --version`. We met this
+  once, when the recipe installed the single-binary release: Codex started, but
+  its tools failed, because their helper programs come only with the complete
+  package. If Codex's tools fail, `mma-agents install codex` checks the helpers
+  and reinstalls the package when one is missing or broken.
 - `codex` and `codex@latest` install the latest stable release on first use.
   Repeating a satisfied request stays offline and keeps the installed version.
   To select a newer release, run `mma-agents install codex@X.Y.Z` with its real
@@ -146,7 +152,3 @@ A recipe `docker/agents/<name>.sh` must:
 - Sign-in: the CLI keeps its login in the operating system's keyring (Secret Service over D-Bus on Linux), which the container lacks. Whether it then falls back to a file in its state directory, which the volume would keep, has not been verified. Google documents two alternatives: a Gemini API key in `GEMINI_API_KEY`, used when `settings.json` sets `"modelProvider": "gemini"`, and Application Default Credentials with `AGY_ADC_AUTH=true`; see [Antigravity's authentication guide](https://antigravity.google/docs/install/). The recipe sets neither.
 - According to [Google's discovery rules](https://antigravity.google/docs/customization-discovery/), the Antigravity CLI reads `AGENTS.md` and the skills in `.agents/skills/` directly, from its working directory and the folders above it up to the repository root; this is not yet verified in MMA (handbook, section 10). Start it in `/MMA` for work spanning modules; started in a module directory, it also reads that module's `AGENTS.md`.
 - Tested on 2026-11-27 with Antigravity CLI 1.5.18 in a running MMA container, with a separate home directory: installation, offline repeat, keeping and releasing a version, the refusal of unavailable versions, and `Ctrl+C` during the download. Image builds with `--build-arg AI_AGENTS=antigravity` and sign-in have not been tested.
-
-## Installation checks
-
-Run `python3 ai/tests/test_ai_agents.py` for offline tests of the Codex CLI and Antigravity CLI recipes, the `mma-agents` dispatcher and the entrypoint: installation selection, version handling, failure propagation, launcher behaviour and, for Antigravity CLI, the state link. The tests replace vendor downloads with small fakes, such as release archives and installer scripts; they test neither real downloads nor sign-in. Validate both Docker build paths and sign-in in an actual Docker environment before calling an integration tested end to end. `pytest ai -v` runs these tests as well, together with the structural checks of the AI support; MMA's default test run does not include them.

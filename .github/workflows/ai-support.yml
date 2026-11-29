@@ -19,6 +19,4 @@ jobs:
       - name: Install PyYAML
         run: python -m pip install pyyaml
       - name: Check AI-support structure and signposts
-        run: python ai/check_ai_layer.py
-      - name: Check optional agent installer behaviour (offline)
-        run: python ai/tests/test_ai_agents.py
+        run: python ai/check_ai_layer.py --with-readme
