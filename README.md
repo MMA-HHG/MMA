@@ -14,9 +14,9 @@ The model provides a full solution to treat HHG in gaseous media: the laser puls
 The last point to address is the execution of the code. If used locally, CUPRAD and TDSE are standard MPI applications and Hankel a Pythonic module. Once running on HPC clusters, a scheduler is involved. The code is then executed as [a pipeline of the different modules](#execution-pipeline).
 
 **Authors and contacts**: \
-Jan Vábek: [Jan.Vabek@eli-beams.eu](Jan.Vabek@eli-beams.eu) \
-Fabrice Catoire: [fabrice.catoire@u-bordeaux.fr](fabrice.catoire@u-bordeaux.fr) \
-Stefan Skupin: [stefan.skupin@univ-lyon1.fr](stefan.skupin@univ-lyon1.fr) \
+Jan Vábek: [Jan.Vabek@eli-laser.eu](mailto:Jan.Vabek@eli-laser.eu) \
+Fabrice Catoire: [fabrice.catoire@u-bordeaux.fr](mailto:fabrice.catoire@u-bordeaux.fr) \
+Stefan Skupin: [stefan.skupin@univ-lyon1.fr](mailto:stefan.skupin@univ-lyon1.fr) \
 Tadeáš Němec
 
 **Notes and disclaimers:**
@@ -65,7 +65,7 @@ The code can be accessed through Docker. Docker prepares the software environmen
 
    The repository is mounted into `/MMA`, so the compiled executables remain available in the parent filesystem. If port `8888` is already used on the  parent machine, change only the first number, for example `-p 8889:8888`.
 
-   <a id="optional-ai-agents"></a>*AI coding agents are optional and not needed to run MMA. To add one to the container (Claude Code, Codex CLI or Antigravity CLI), see [docker/agents/README.md](docker/agents/README.md).*
+   <a id="optional-ai-agents"></a>*AI coding agents are optional and not needed to run MMA. Agents that you already use on your machine can work with MMA's AI support as well. To add one to the container (Claude Code, Codex CLI or Antigravity CLI), see [docker/agents/README.md](docker/agents/README.md).*
 
 5) JupyterLab can be started inside the container by:
 
@@ -182,6 +182,8 @@ It is possible to run the process manually. However, computational clusters use 
 
 ## Custom installations
 Here we provide a more detailed guide for the installation, this is intended for running on HPC clusters and developers. From our experience, each HPC cluster can use a different approaches, here can be found [some examples for different machines](./Modules/load_modules.sh). However, some interaction with HPC admin team could be necessary for compiling the code properly. The following specifications toghether with the reference DOcker installation shall serve as a guide to facilitate these deployments.
+
+MMA and the tools around it, such as the optional AI agents, are tested in the reference Docker image. Installations outside it, for example with other operating systems or Python versions, are not tested, and we rely on developers to adapt them.
 
 This is the list of requirements:
 * **CUPRAD**: MPI, FFTW3, parallel HDF5, CMake
