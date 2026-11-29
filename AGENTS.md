@@ -58,6 +58,7 @@ The core modules are listed in the core block of `.github/CODEOWNERS`. Inputs ar
 ### Track: Core development
 
 - Change a core module or the HDF5 namelists: [modify-core](docs/ai/workflows/modify-core.md).
+- Run, interpret or write the tests of the core modules: the skill `mma-unit-tests`.
 
 ### Documentation and the AI support
 

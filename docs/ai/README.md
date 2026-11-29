@@ -186,7 +186,7 @@ These entities are planned but do not exist yet; their names are reserved.
 
 | Name | Kind | Waits for |
 | --- | --- | --- |
-| `mma-numerical-validation` | Skill | Reduced reference cases and a comparison script |
+| `mma-numerical-validation` | Skill | A script that compares results before and after a change, as evidence for the numerical-impact classes `roundoff` and `intended` |
 | `mma-extend-ai` | Skill | Templates that have been used in practice |
 | `mma-doxygen-compliance` | Skill | Doxygen conventions and a pilot module |
 | `environment/mma-env.sh` | Tool | A wrapper that re-creates the environment in non-interactive shells |
