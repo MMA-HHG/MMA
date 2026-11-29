@@ -4,7 +4,7 @@ Use this summary to verify MMA's documentation and AI-support files. It condense
 
 ## A. The design in brief
 
-1. **One router.** `AGENTS.md` is the only file every agent loads. The tracks (Operation, Applications, Core development) are headings in it. It stays under about 150 lines.
+1. **One router.** `AGENTS.md` is the only file every agent loads. The tracks (Operation, Applications, Core development, Documentation and the AI support) are headings in it. It stays under about 150 lines.
 2. **Entities.** Workflows are routes, skills are procedures, knowledge is authoritative human documentation, records are dated observations, and signposts are generated pointers. Definitions: handbook, section 2.
 3. **One source per fact.** Every fact has one authoritative home, given by the ownership map (handbook, section 12). Other files summarise in at most a sentence and link to it.
 4. **Links run one way**, from AI-support files into authoritative documents. The only exception is the note on optional AI agents in the Docker section of `README.md`, which points to `docker/agents/README.md`.

@@ -103,9 +103,9 @@ Precedence between scopes differs from agent to agent. Do not rely on it: use di
 
 1. Pick the entity type from the table in [section 2](#2-entity-model). If none fits, see [section 9](#9-proposing-a-new-entity-type).
 2. Copy the template, choose a name ([section 4](#4-naming)) and fill in the metadata ([section 5](#5-metadata-and-status)).
-3. Link to authoritative documents instead of restating them.
+3. Link to authoritative documents instead of restating them. Keep within the sizes that the structural checks watch: `AGENTS.md` at most 150 lines, a workflow at most 80 lines, a skill's body at most 500 lines, with longer material in a references folder, and descriptions at most 1024 characters.
 4. For a workflow or skill meant for others, add one line to the Routing section of `AGENTS.md`; contributed entities go under "Contributed entities".
-5. Run `python3 ai/ai_signposts.py`, then `python3 ai/check_ai_layer.py`, and fix every error.
+5. Run `python3 ai/ai_signposts.py`, then `python3 ai/check_ai_layer.py --with-readme`, and fix every error.
 6. Open a pull request following [CONTRIBUTING.md](../../CONTRIBUTING.md), or keep the entity personal.
 
 ## 9. Proposing a new entity type
@@ -143,8 +143,8 @@ Verified discovery, recorded after testing an agent against this repository:
 | GitHub Copilot | not yet tested | | | |
 | Gemini CLI | not yet tested | | | |
 | Cursor | not yet tested | | | |
-| Antigravity CLI | Reported in a review, November 2026; version not recorded | Yes | 7 of 7 | Not reported |
-| Antigravity IDE | Reported in a review, November 2026; version not recorded | Yes | 7 of 7 | Not reported |
+| Antigravity CLI | Reported in a review, November 2026; version not recorded | Yes | 7 of 7, before `mma-unit-tests` existed | Not reported |
+| Antigravity IDE | Reported in a review, November 2026; version not recorded | Yes | 7 of 7, before `mma-unit-tests` existed | Not reported |
 
 The Antigravity IDE has no signposts of its own: it reads the same files as Antigravity CLI.
 
@@ -157,6 +157,7 @@ Known caveats:
 - GitHub Copilot and Cursor read both `.claude/skills/` and `.agents/skills/` and may list a skill twice.
 - Claude Code reads `CLAUDE.md` instead of `AGENTS.md` when both exist, so the generated `CLAUDE.md` holds only the import line. GitHub Copilot also reads `CLAUDE.md`; the import adds no content of its own.
 - Codex builds its initial instruction chain from the repository root to its working directory, and Antigravity CLI reads the `AGENTS.md` files from its working directory up to the repository root, not those below it. Keep cross-module rules in the root `AGENTS.md`; nested files provide local reminders. Launch these agents in the repository root for work spanning modules.
+- Nested `AGENTS.md` files exist only for the core directories. The core block also lists the file `shared_python/MMA_administration.py`, for which Codex, Gemini CLI and Antigravity CLI get no local reminder; the rule in the root `AGENTS.md` covers it.
 
 ## 11. Verification
 
@@ -189,12 +190,12 @@ Known caveats:
 
 These entities are planned but do not exist yet; their names are reserved.
 
-| Name | Kind | Waits for |
-| --- | --- | --- |
-| `mma-numerical-validation` | Skill | A script that compares results before and after a change, as evidence for the numerical-impact classes `roundoff` and `intended` |
-| `mma-extend-ai` | Skill | Templates that have been used in practice |
-| `mma-doxygen-compliance` | Skill | Doxygen conventions and a pilot module |
-| `environment/mma-env.sh` | Tool | A wrapper that re-creates the environment in non-interactive shells |
+| Name | Kind | Purpose | Waits for |
+| --- | --- | --- | --- |
+| `mma-numerical-validation` | Skill | Compare results before and after a change, as evidence for the numerical-impact classes `roundoff` and `intended` | A comparison script |
+| `mma-extend-ai` | Skill | Guide contributors through adding entities to the AI support | Templates that have been used in practice |
+| `mma-doxygen-compliance` | Skill | Check source documentation against Doxygen conventions | Written conventions and the choice of a pilot module; Doxygen configurations exist in `1DTDSE/Doxyfile` and `CUPRAD/doxygen/Doxyfile` |
+| `environment/mma-env.sh` | Tool | Re-create the environment in non-interactive shells | An up-to-date list of the variables to set; `environment/set_env_vars.sh` no longer matches [README.md, Paths](../../README.md#paths) |
 
 ## 14. Changelog
 
@@ -205,7 +206,8 @@ These entities are planned but do not exist yet; their names are reserved.
   - The new skill `mma-unit-tests` runs and writes the tests of the core modules. The planned `mma-numerical-validation` covers only comparisons of results before and after a change ([section 13](#13-planned-entities)).
   - The offline tests of the agent recipes were removed. The structural checks accept HTML anchors, and CI runs them with `--with-readme` ([section 11](#11-verification)).
   - Two new principles, soft guidance and testing in the Docker image ([section 1](#1-principles)); [section 5](#5-metadata-and-status) explains how a description decides whether agents use a skill.
-  - `AGENTS.md` asks agents to check for a covering workflow or skill before a task. Discovery was verified for Claude Code and reported for Antigravity ([section 10](#10-signposts-and-supported-agents)).
+  - `AGENTS.md` asks agents to check for a covering workflow or skill before a task. Changing authoritative documentation and changing shared software installations are consequential actions, and agents commit only under the user's own Git identity ([AGENTS.md](../../AGENTS.md)). Documentation and the AI support form a track like the others.
+  - Discovery was verified for Claude Code and reported for Antigravity ([section 10](#10-signposts-and-supported-agents)). The planned entities state their purpose ([section 13](#13-planned-entities)).
 - **Version 2** (2026-11-27):
   - The AI-support scripts and their tests moved from the former tools directory to `ai/`. The planned environment wrapper is reserved in `environment/` ([section 13](#13-planned-entities)).
   - Antigravity CLI joined the supported agents ([section 10](#10-signposts-and-supported-agents)), with a recipe in `docker/agents/`.

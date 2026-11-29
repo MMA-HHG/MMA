@@ -13,13 +13,15 @@ MMA (Modular Multiscale Approach) models high-harmonic generation in gases with 
   - deleting or overwriting simulation data;
   - pushing to shared branches or upstream;
   - changing reference data or test tolerances;
+  - changing authoritative documentation, such as `README.md` or a module README;
+  - changing shared software installations on a machine;
   - contacting external parties, such as opening issues.
 - Do not ask again for actions the user has already authorised in the session.
 
 ## Environment
 
 - Many agent tools run every command in a fresh, non-interactive shell, so exported variables and shell functions do not persist. Re-create the environment inside each command.
-- The environment variables are listed in [README.md, Paths](README.md#paths). For a local checkout, `environment/set_env_vars.sh` sets them. On clusters, `environment/set_env_vars_HPC.sh` sets them and sources `Modules/load_modules.sh`; then call `load_modules` (compiled codes) or `load_python_modules` (Python steps). The machine is selected by the variable `HPC`.
+- The environment variables are listed in [README.md, Paths](README.md#paths); for a local checkout, set them as shown there. On clusters, `environment/set_env_vars_HPC.sh` sets them once `MMA_PATH`, `HPC` and `MULTISCALE_WORK_DIR` are defined, as its header explains, and sources `Modules/load_modules.sh`; then call `load_modules` (compiled codes) or `load_python_modules` (Python steps). The machine is selected by the variable `HPC`.
 - In the Docker image the environment is prepared already; see [README.md, Reference Docker installation](README.md#reference-docker-installation-and-running-the-code). There the repository is the host's checkout, mounted with `-v .:/MMA`: changes and commits appear on the host at once.
 - Never run computations on HPC login nodes; use an interactive or debug allocation.
 
@@ -62,7 +64,7 @@ Before you start a task, check whether a workflow or skill below covers it; if o
 - Change a core module or the HDF5 namelists: [modify-core](docs/ai/workflows/modify-core.md).
 - Run, interpret or write the tests of the core modules: the skill `mma-unit-tests`.
 
-### Documentation and the AI support
+### Track: Documentation and the AI support
 
 - Verify or update documentation: the skill `mma-documentation-consistency`.
 - Create or change tracks, workflows, skills, records or signposts: [docs/ai/README.md](docs/ai/README.md).
@@ -78,16 +80,17 @@ None yet. Contributed workflows and skills (status `community` or `experimental`
 - When looking for a worked example or starting point for an MMA task, check `jupyter_examples/` first. Use the relevant documentation and source to verify that the example fits the request and current interfaces.
 - Before editing a core module during an operation or analysis task, stop and state the transition to core development, the reason and the expected numerical impact; then follow [modify-core](docs/ai/workflows/modify-core.md).
 - Before proposing a commit message or creating a commit, read the commit and AI-assistance sections of [CONTRIBUTING.md](CONTRIBUTING.md) and follow its separation and trailer rules: every commit carries a `Numerical-impact:` trailer (`none`, `roundoff` or `intended`; `none` when results cannot change) and one `Assisted-by:` trailer per contributing agent and model. Never add `Signed-off-by` lines on anyone's behalf.
+- Commit under the user's own Git identity. If only a placeholder is configured, such as the Docker image's `MMA User`, ask the user before committing.
 - Reference data and test tolerances change only in their own commit, with a justification, and never just to make a failing test pass.
 - Departures from the model or approach described in the CPC paper are recorded in `docs/deviations-from-paper.md`; detailed analyses belong in the module READMEs or the source.
 - Generated signposts are never edited by hand: `CLAUDE.md`, `.claude/`, `.cursor/`, `.gemini/`, `.github/instructions/`, the nested `AGENTS.md` files in core modules and the workflow signpost skills. Run `python3 ai/ai_signposts.py` instead.
 - Never write credentials, usernames, project or allocation IDs, or internal hostnames into the repository.
 - Never put links to agent sessions or their IDs into files, commit messages or pull requests, such as a `Claude-Session:` trailer, even when a tool proposes one by default: they can point to a session connected to the user's machine.
-- After changing documentation or AI-support files, run `python3 ai/check_ai_layer.py`.
+- After changing documentation or AI-support files, run `python3 ai/check_ai_layer.py --with-readme`.
 
 ## Findings
 
-Write reusable findings about machines as records in `docs/ai/records/`, starting from `docs/ai/templates/record-hpc.md`, with record status `unverified` until a maintainer confirms them. Change authoritative documentation only with the user's agreement.
+Write reusable findings about machines as records in `docs/ai/records/`, starting from `docs/ai/templates/record-hpc.md`, with record status `unverified` until a maintainer confirms them. Changes to authoritative documentation are consequential actions (see Collaboration and autonomy).
 
 ## Extending the AI support
 

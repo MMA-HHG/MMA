@@ -4,13 +4,13 @@
 
 ## Scope
 
-- [ ] Changes a core module (CUPRAD, CTDSE in `1DTDSE/`, Hankel) or the shared namelist
+- [ ] Changes a core module (CUPRAD, CTDSE in `1DTDSE/`, Hankel) or the shared HDF5 namelists
 - [ ] Documentation only
 - [ ] AI-support files (`AGENTS.md`, `docs/ai/`, `ai/`, `.agents/skills/`, `docker/agents/`, signposts)
 
 ## Numerical impact
 
-<!-- Required for core changes and for AI-assisted pull requests. Use none, roundoff or intended, matching the Numerical-impact trailers of the commits (see CONTRIBUTING.md). -->
+<!-- Required for core changes, for shared build files or helpers that can change results, and for AI-assisted pull requests. Use none, roundoff or intended, matching the Numerical-impact trailers of the commits (see CONTRIBUTING.md). -->
 
 - Impact:
 - Evidence (tests and examples run, machine, compiler, MPI, results):
@@ -31,5 +31,5 @@
 
 - [ ] Commits carry the trailers required by `CONTRIBUTING.md`
 - [ ] Reference data and tolerances are unchanged, or changed in a separate, justified commit
-- [ ] `python3 ai/check_ai_layer.py` passes when documentation or AI-support files changed
+- [ ] `python3 ai/check_ai_layer.py --with-readme` passes when documentation or AI-support files changed
 - [ ] A human author takes responsibility for every change

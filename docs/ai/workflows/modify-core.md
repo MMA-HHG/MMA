@@ -30,7 +30,7 @@ Change a core module so that the change is correct, reviewed and traceable. Not 
 
 - Environment problems: [deploy-hpc](deploy-hpc.md) and the skill `mma-diagnose-hpc`.
 - The change turns out to be unnecessary because existing interfaces suffice: [develop-analysis](develop-analysis.md).
-- A test fails after the change: fix the code, or explain the change of results. Never alter reference data or tolerances to make a test pass, except in a separate, justified commit.
+- A test fails after the change: fix the code, or explain the change of results. Never alter reference data or tolerances just to make a test pass; when results change on purpose, update them in a separate, justified commit.
 
 ## Exit criteria
 

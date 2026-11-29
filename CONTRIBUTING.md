@@ -22,7 +22,7 @@ The authoritative list is the core block in `.github/CODEOWNERS`. A new module j
 
 AI assistance is welcome. It must be traced:
 
-- End every commit that contains AI-generated or AI-modified content with one trailer per agent and model: `Assisted-by: <agent>:<model>`, for example `Assisted-by: claude.ai:claude-opus-5-5`. Trailers that a tool adds by itself may stay alongside, except links to agent sessions or their IDs, such as `Claude-Session:`, which never enter commits or pull requests.
+- End every commit that contains AI-generated or AI-modified content with one trailer per agent and model: `Assisted-by: <agent>:<model>`, for example `Assisted-by: claude-code:claude-opus-5-5`. `<agent>` names the tool used, such as `claude-code`, `codex` or `claude.ai`. Trailers that a tool adds by itself may stay alongside, except links to agent sessions or their IDs, such as `Claude-Session:`, which never enter commits or pull requests.
 - Every AI-assisted commit also carries a `Numerical-impact:` trailer, even when it changes no code; `none` then states explicitly that results cannot change.
 - In the pull request, state the degree of assistance (none, assisted, substantially generated), the agents and models, a summary of the prompts or session, the affected parts and how they were checked.
 - A named human author is responsible for every change. AI tools never add `Signed-off-by` lines.
@@ -33,4 +33,4 @@ AI assistance is welcome. It must be traced:
 - Changes to core modules are reviewed by their owners, as listed in `.github/CODEOWNERS`.
 - New numerical functionality comes with tests that check it against reference data or analytic results ([README.md, Running unit tests](README.md#running-unit-tests)).
 - Departures from the model or approach described in the published CPC paper are recorded in `docs/deviations-from-paper.md`; detailed analyses go into the module READMEs or the source.
-- Before opening a pull request that touches documentation or AI-support files, run `python3 ai/check_ai_layer.py`.
+- Before opening a pull request that touches documentation or AI-support files, run `python3 ai/check_ai_layer.py --with-readme`.

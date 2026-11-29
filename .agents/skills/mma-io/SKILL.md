@@ -21,8 +21,8 @@ If the namelists disagree with each other or with the README, report it; never p
 
 1. Start from an existing example input or from the helpers used in `jupyter_examples/`, rather than writing groups by hand.
 2. Set parameters by their names in the README. Obligatory parameters must be present; an optional parameter, when present, takes priority.
-3. Check the stated constraints before running, for example power-of-two grid sizes for CUPRAD, the thread count for Hankel and a run time below the scheduler limit.
-4. Let the CUPRAD pre-processor read the file, as in [README.md, Execution pipeline](../../../README.md#execution-pipeline). It writes derived values to the `calculated` subgroup; inspect them to confirm that they match your intent.
+3. Check the stated constraints before running, for example power-of-two grid sizes for CUPRAD, the number of worker processes for Hankel and a run time below the scheduler limit.
+4. Let the CUPRAD pre-processor read the file, as in [README.md, Execution pipeline](../../../README.md#execution-pipeline), in a fresh directory and on a copy of the input file, since it writes into the file. It writes derived values to the `calculated` subgroup; inspect them to confirm that they match your intent.
 5. State units explicitly whenever you report or change a value.
 
 ## Reading outputs
@@ -36,6 +36,7 @@ If the namelists disagree with each other or with the README, report it; never p
 
 - Do not edit the namelists for an analysis task. Changing them is a core interface change: follow `docs/ai/workflows/modify-core.md`.
 - The README marks deprecated parameters; avoid them in new inputs.
+- The Hankel transform writes its results into a separate archive, `results_Hankel.h5`, unless they are copied into the main one; see [README.md, Execution pipeline](../../../README.md#execution-pipeline).
 
 ## Report
 

@@ -133,9 +133,11 @@ A recipe `docker/agents/<name>.sh` must:
 - The executable and pin marker stay under the user's `~/.local/share/mma-agents`
   directory, outside the credentials volume. Reusing a login volume therefore
   does not hide the Codex version policy. The launcher is in `~/.local/bin`.
-- Codex uses the existing root `AGENTS.md`, module-local instructions and
-  `.agents/skills/` directly. Run `/skills` to inspect discovery. No duplicated
-  Codex-specific project instructions or permission defaults are generated.
+- According to OpenAI's documentation, Codex reads the root `AGENTS.md`,
+  module-local instructions and `.agents/skills/` directly; this is not yet
+  verified in MMA (handbook, section 10). Run `/skills` to inspect discovery. No
+  duplicated Codex-specific project instructions or permission defaults are
+  generated.
 - Start from `/MMA` in the main shell or a JupyterLab terminal, so commands inherit
   the MMA environment prepared by the entrypoint. User settings remain under the
   user's control. See [Codex authentication](https://developers.openai.com/codex/auth/)

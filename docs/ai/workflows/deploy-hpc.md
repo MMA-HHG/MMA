@@ -23,7 +23,7 @@ Obtain a working MMA build and environment on a given machine, and leave a dated
 3. Build as described in [README.md, Custom installations](../../../README.md#custom-installations). Re-create the environment inside every command, as `AGENTS.md` explains.
 4. On any failure, follow the skill `mma-diagnose-hpc` (`.agents/skills/mma-diagnose-hpc/SKILL.md`).
 5. Run the test suite with the skill `mma-unit-tests`, then a small case through the pipeline ([README.md, Execution pipeline](../../../README.md#execution-pipeline)). On a cluster, use an interactive or debug allocation, never the login node.
-6. Write or update the record from `docs/ai/templates/record-hpc.md`, with record status `unverified` unless a maintainer confirms it.
+6. Write or update the record from `docs/ai/templates/record-hpc.md`, with record status `unverified` unless a maintainer confirms it. The reference Docker image needs no record.
 
 ## Decision points and transitions
 
@@ -34,5 +34,5 @@ Obtain a working MMA build and environment on a given machine, and leave a dated
 ## Exit criteria
 
 - MMA builds, the test suite passes or its skips are explained, a small case completes, and the commands used are reproducible in a fresh shell.
-- A record exists or was updated, with date, MMA commit, module set and record status.
+- Outside the reference Docker image, a record exists or was updated, with date, MMA commit, module set and record status.
 - Everything not verified is stated.

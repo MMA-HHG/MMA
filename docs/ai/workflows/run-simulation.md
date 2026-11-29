@@ -19,7 +19,7 @@ Produce a simulation result with the existing pipeline and check that it is soun
 ## Route
 
 1. Prepare the input HDF5 archive with the skill `mma-io` (`.agents/skills/mma-io/SKILL.md`).
-2. Before running, check the constraints in [README.md, Inputs](../../../README.md#inputs), in particular on MPI ranks, grid sizes, thread counts and run time.
+2. Before running, check the constraints in [README.md, Inputs](../../../README.md#inputs), such as grid sizes, the number of worker processes for the Hankel transform and run time, and the numbers of MPI processes in [README.md, Execution pipeline](../../../README.md#execution-pipeline).
 3. Run the steps in the order of [README.md, Execution pipeline](../../../README.md#execution-pipeline). On clusters, follow `multiscale/scripts/README.md`.
 4. On a cluster, start with a reduced case in a debug allocation. Larger submissions need the user's authorisation.
 5. Check the outputs: the expected groups exist (see `mma-io`), every step finished within its time limit, and the results are physically plausible. Report what was checked and what was not.
