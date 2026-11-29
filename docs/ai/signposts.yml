@@ -6,7 +6,7 @@
 #     python3 ai/ai_signposts.py --check   # verify, as CI does
 # Conventions: docs/ai/README.md, section 10.
 
-conventions_version: "2"
+conventions_version: "3"
 
 signposts:
   # Tier 1: supported by the project.

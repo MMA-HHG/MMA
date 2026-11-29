@@ -1,6 +1,6 @@
 ---
 name: mma-documentation-consistency
-description: "Check that MMA's documentation, AI-support files and code agree: links, paths and anchors, entity structure and names, signposts, namelists, the input list, the deviations log and the meaning of statements. Use after editing README.md, a module README, AGENTS.md, anything under docs/ai or .agents/skills, the namelists or a core module, and whenever someone asks to verify, review or proofread MMA documentation."
+description: "Check that MMA's documentation, AI-support files and code agree: links, paths and anchors, entity structure and names, signposts, namelists, the input list, the deviations log, stale statements about the project's state, dangling references and the meaning of statements. Use after editing README.md, a module README, AGENTS.md, anything under docs/ai or .agents/skills, the namelists or a core module, and whenever someone asks to verify, review or proofread MMA documentation."
 metadata:
   mma-status: "generated"
   mma-entity: "signpost"

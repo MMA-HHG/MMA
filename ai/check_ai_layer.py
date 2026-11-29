@@ -4,7 +4,7 @@
 Usage:
     python3 ai/check_ai_layer.py [--with-readme] [--root PATH]
 
-Checks S1-S8 are listed in
+Checks S1-S9 are listed in
 .agents/skills/mma-documentation-consistency/references/verification-summary.md.
 Exit status 1 if any error is found; warnings do not fail the run.
 With --with-readme, README.md is checked too (links, anchors and skill references) and its
@@ -389,6 +389,33 @@ def check_signposts(root, report):
         report.error("S6", "signposts", problem)
 
 
+# S9 -----------------------------------------------------------------------------------
+def check_ownership_map(root, report):
+    """Every source in the handbook's ownership map is a link or a repository path, so that
+    S4 verifies that it exists."""
+    path = root / HANDBOOK
+    if not path.is_file():
+        return
+    inside, rows = False, 0
+    for number, line in outside_fences(read(path)):
+        match = HEADING.match(line)
+        if match and len(match.group(1)) == 2:
+            inside = re.sub(r"^\d+\.\s*", "", match.group(2)).strip() == "Ownership map"
+            continue
+        if not inside or not line.lstrip().startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) < 2 or cells[0] == "Knowledge" or not cells[0].strip("-: "):
+            continue  # header or separator row
+        rows += 1
+        if not LINK.search(cells[1]) and \
+                not any(looks_like_path(span.strip()) for span in CODE_SPAN.findall(cells[1])):
+            report.error("S9", f"{HANDBOOK}:{number}",
+                         f"the source of '{cells[0]}' is neither a link nor a repository path")
+    if not rows:
+        report.error("S9", HANDBOOK, "the section 'Ownership map' has no table rows")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Structural checks for MMA's AI support.")
     parser.add_argument("--with-readme", action="store_true",
@@ -408,6 +435,7 @@ def main(argv=None):
     known = skill_names | {f"mma-{w}" for w in workflow_names}
     check_text(root, report, files_to_scan(root, args.with_readme), known, planned_names(root))
     check_signposts(root, report)
+    check_ownership_map(root, report)
 
     for line in report.errors:
         print(f"ERROR   {line}")

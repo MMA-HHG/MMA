@@ -44,6 +44,8 @@ The core modules are listed in the core block of `.github/CODEOWNERS`. Inputs ar
 
 ## Routing
 
+Before you start a task, check whether a workflow or skill below covers it; if one does, follow it.
+
 ### Track: Operation
 
 - Install, build or troubleshoot MMA on a machine: [deploy-hpc](docs/ai/workflows/deploy-hpc.md). For failures, use the skill `mma-diagnose-hpc`.

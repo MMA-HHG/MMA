@@ -6,7 +6,7 @@ Contributions are welcome through pull requests. This file defines the conventio
 
 A core module is any module with defined inputs that performs calculations and provides outputs. Today these are CUPRAD (`CUPRAD/`), CTDSE (`1DTDSE/`) and Hankel (`Hankel/`). The shared HDF5 namelists define their inputs and outputs, so changing them is a core interface change.
 
-The authoritative list is the core block in `.github/CODEOWNERS`. A new module joins it when it publishes a module contract, written from `docs/ai/templates/module-contract.md`.
+The authoritative list is the core block in `.github/CODEOWNERS`. A new module joins the core when it is added to that block; its inputs and outputs are then defined in the shared namelists and documented in [README.md, Inputs](README.md#inputs), and its tests join the common test suite.
 
 ## Commits
 

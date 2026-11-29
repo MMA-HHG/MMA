@@ -2,7 +2,7 @@
 
 This handbook defines how MMA supports AI agents: which kinds of files exist, where they live, how they are named and checked, and how anyone can extend them. It is the authoritative source for these conventions. Agents enter through [AGENTS.md](../../AGENTS.md); humans start here.
 
-Conventions version: 2 (see the [changelog](#14-changelog)).
+Conventions version: 3 (see the [changelog](#14-changelog)).
 
 ## 1. Principles
 
@@ -13,6 +13,8 @@ Conventions version: 2 (see the [changelog](#14-changelog)).
 - **Autonomy is the user's choice.** Traceability is a property of commits and pull requests, defined in [CONTRIBUTING.md](../../CONTRIBUTING.md), and holds at every level of autonomy.
 - **Open by design.** The shipped entities are templates and intended uses, not a closed set. Users and developers are invited to add entities of every kind, on their own responsibility.
 - **Deterministic checks gate; judgement advises.** CI runs only reproducible checks. AI-assisted reviews produce findings for humans.
+- **Soft guidance.** The AI support guides agents, and through them users of any background, towards safe and traceable work, such as never changing the numerical core silently. It is not a manual for using AI.
+- **Tested in the Docker image.** The AI-support scripts and the agent recipes are developed and tested in the reference Docker image; they are not tested outside it, for example on macOS. The files of the AI support need no particular environment.
 
 ## 2. Entity model
 
@@ -24,7 +26,6 @@ Conventions version: 2 (see the [changelog](#14-changelog)).
 | Skill | Reusable procedure | `.agents/skills/<name>/SKILL.md` | Steps, commands, interpretation of results, pitfalls | Facts owned elsewhere |
 | Knowledge | What is true about MMA | `README.md`, module READMEs, namelists, source, the CPC paper | Physics, numerics, interfaces, formats, build facts | Agent-specific instructions |
 | Record | Dated observation, such as experience with a machine | `docs/ai/records/` | Machine, date, commit, status, findings | Copies of module lists or install steps; personal or sensitive data |
-| Module contract | Interface of a core module | A "Module contract" section in the module's README | Inputs, outputs, invariants, tests, owners | Implementation detail |
 | Signpost | Lets a given agent find an entity | Each agent's standard paths, generated | An import line, a link or a one-line pointer | Any content of its own |
 
 Glossary:
@@ -74,6 +75,8 @@ Workflows start with YAML front matter; skills put the same keys in the specific
 | `mma-track` | Track or tracks served | `operation`, `applications`, `core`, `documentation`, comma-separated |
 | `mma-owner` | Who maintains it | A GitHub handle, a team or `maintainers` |
 
+An agent decides from the description alone whether to load a skill. Write it as the request a user would make: what the skill achieves and when to use it ("Use when …"), also in words that avoid MMA's terms. Make each skill a coherent unit: too narrow, and several skills load for one task with conflicting steps; too broad, and agents cannot tell when it applies. Agents shorten or drop descriptions when a project has many skills, so keep them specific. See also the [Agent Skills best practices](https://agentskills.io/skill-creation/best-practices).
+
 Records use their own keys, including `record-status` (`unverified` or `verified`); see `docs/ai/templates/record-hpc.md`.
 
 ## 6. Scopes and precedence
@@ -94,7 +97,6 @@ Precedence between scopes differs from agent to agent. Do not rely on it: use di
 | Workflow | `docs/ai/templates/workflow.md` |
 | Skill | `docs/ai/templates/skill.md`, copied to `.agents/skills/<name>/SKILL.md` |
 | Record | `docs/ai/templates/record-hpc.md` |
-| Module contract | `docs/ai/templates/module-contract.md` |
 | Signpost entry | `docs/ai/templates/signpost-entry.yml` |
 
 ## 8. Adding or changing an entity
@@ -136,12 +138,15 @@ Verified discovery, recorded after testing an agent against this repository:
 
 | Agent | Version and date | Router loaded | Skills listed | Core-module rule |
 | --- | --- | --- | --- | --- |
-| Claude Code | not yet tested | | | |
+| Claude Code | 2.1.332, 2026-11-29 | Yes, through `CLAUDE.md` | 8 of 8, through `.claude/skills/` | Yes: `.claude/rules/mma-numerical-core.md` loaded on reading a file in `CUPRAD/` |
 | Codex | not yet tested | | | |
 | GitHub Copilot | not yet tested | | | |
 | Gemini CLI | not yet tested | | | |
 | Cursor | not yet tested | | | |
-| Antigravity CLI | not yet tested | | | |
+| Antigravity CLI | Reported in a review, November 2026; version not recorded | Yes | 7 of 7 | Not reported |
+| Antigravity IDE | Reported in a review, November 2026; version not recorded | Yes | 7 of 7 | Not reported |
+
+The Antigravity IDE has no signposts of its own: it reads the same files as Antigravity CLI.
 
 Tier 2 is open to everyone: add an entry of kind `pointer-file` to the manifest (template: `docs/ai/templates/signpost-entry.yml`), mark it `community` and say how you tested it. The project does not test Tier 2 signposts.
 
@@ -149,13 +154,13 @@ Signposts only let an installed agent find MMA's entities; they do not install i
 
 Known caveats:
 
-- GitHub Copilot reads both `.claude/skills/` and `.agents/skills/` and may list a skill twice.
+- GitHub Copilot and Cursor read both `.claude/skills/` and `.agents/skills/` and may list a skill twice.
 - Claude Code reads `CLAUDE.md` instead of `AGENTS.md` when both exist, so the generated `CLAUDE.md` holds only the import line. GitHub Copilot also reads `CLAUDE.md`; the import adds no content of its own.
 - Codex builds its initial instruction chain from the repository root to its working directory, and Antigravity CLI reads the `AGENTS.md` files from its working directory up to the repository root, not those below it. Keep cross-module rules in the root `AGENTS.md`; nested files provide local reminders. Launch these agents in the repository root for work spanning modules.
 
 ## 11. Verification
 
-- **Structural checks.** `python3 ai/check_ai_layer.py` checks skills, workflows, `AGENTS.md`, links and anchors, skill references, signposts, the core block and records. With `--with-readme` it also checks the links, anchors and skill references in `README.md`, reporting findings there as warnings. CI runs it with this option on every pull request.
+- **Structural checks.** `python3 ai/check_ai_layer.py` checks skills, workflows, `AGENTS.md`, links and anchors, skill references, signposts, the core block, records and the sources named in the ownership map. With `--with-readme` it also checks the links, anchors and skill references in `README.md`, reporting findings there as warnings. CI runs it with this option on every pull request.
 - **Semantic checks.** The skill `mma-documentation-consistency` and its verification summary, `.agents/skills/mma-documentation-consistency/references/verification-summary.md`. Their findings are advisory.
 - **Tests.** `ai/tests/` runs the structural checks as pytest tests, with `pytest ai -v`. Like the AI support, these tests are optional; MMA's default test run covers the core modules only. The agent recipes in `docker/agents/` have no automated tests: each run checks the agent it installs.
 
@@ -165,10 +170,10 @@ Known caveats:
 | --- | --- |
 | Core philosophy, physical model and modelling assumptions | The CPC paper on version v1.1.0 ([doi:10.1016/j.cpc.2026.110417](https://doi.org/10.1016/j.cpc.2026.110417), open access) |
 | Departures from the paper | `docs/deviations-from-paper.md` |
-| Module concepts, numerics and decisive analyses | Module READMEs |
-| Module interfaces | The "Module contract" section of each core module's README |
+| Module concepts, numerics and decisive analyses | The module READMEs: [CUPRAD](../../CUPRAD/README.md), [CTDSE](../../1DTDSE/README.md) and [Hankel](../../Hankel/README.md) |
 | Input parameters and constraints | [README.md, Inputs](../../README.md#inputs) |
-| HDF5 layout | The namelists `shared_python/MMA_administration.py`, `1DTDSE/sources/h5namelist.h` and `CUPRAD/sources/global_variables.f90` |
+| HDF5 layout, the modules' inputs and outputs | [README.md, HDF5 data organisation](../../README.md#hdf5-data-organisation) and the namelists `shared_python/MMA_administration.py`, `1DTDSE/sources/h5namelist.h` and `CUPRAD/sources/global_variables.f90` |
+| Tests, their options and the reference datasets | [README.md, Running unit tests](../../README.md#running-unit-tests) |
 | Installation and environment | [README.md, Installations](../../README.md#installations) and the `Dockerfile` |
 | AI agents in the Docker image | `docker/agents/README.md`: use, recipes and their contract |
 | Execution order | [README.md, Execution pipeline](../../README.md#execution-pipeline) |
@@ -177,7 +182,7 @@ Known caveats:
 | Commit and pull-request conventions | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
 | Core modules and their owners | The core block of `.github/CODEOWNERS` |
 | Autonomy defaults and repository rules for agents | [AGENTS.md](../../AGENTS.md) |
-| AI-support conventions | This handbook |
+| AI-support conventions | This handbook, `docs/ai/README.md` |
 | Agent entry points | Signposts generated from `docs/ai/signposts.yml` |
 
 ## 13. Planned entities
@@ -193,6 +198,14 @@ These entities are planned but do not exist yet; their names are reserved.
 
 ## 14. Changelog
 
+- **Version 3** (2026-11-29):
+  - Module contracts are no longer an entity type. The interfaces of the core modules are owned by `README.md` and the namelists ([section 12](#12-ownership-map)); [CONTRIBUTING.md](../../CONTRIBUTING.md) says when a new module joins the core.
+  - Every source in the ownership map is a link or a repository path, which the new structural check S9 enforces; the map gained a row for tests and reference datasets ([section 11](#11-verification), [section 12](#12-ownership-map)).
+  - The skill `mma-documentation-consistency` has a change-review mode and a full-audit mode, and asks whether statements about the project's state still hold and which files depend on a changed source.
+  - The new skill `mma-unit-tests` runs and writes the tests of the core modules. The planned `mma-numerical-validation` covers only comparisons of results before and after a change ([section 13](#13-planned-entities)).
+  - The offline tests of the agent recipes were removed. The structural checks accept HTML anchors, and CI runs them with `--with-readme` ([section 11](#11-verification)).
+  - Two new principles, soft guidance and testing in the Docker image ([section 1](#1-principles)); [section 5](#5-metadata-and-status) explains how a description decides whether agents use a skill.
+  - `AGENTS.md` asks agents to check for a covering workflow or skill before a task. Discovery was verified for Claude Code and reported for Antigravity ([section 10](#10-signposts-and-supported-agents)).
 - **Version 2** (2026-11-27):
   - The AI-support scripts and their tests moved from the former tools directory to `ai/`. The planned environment wrapper is reserved in `environment/` ([section 13](#13-planned-entities)).
   - Antigravity CLI joined the supported agents ([section 10](#10-signposts-and-supported-agents)), with a recipe in `docker/agents/`.
