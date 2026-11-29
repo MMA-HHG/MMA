@@ -25,7 +25,7 @@ The default recipe allows the installation of all the binaries. We provide also 
 
 
 ## MPI TDSE scheduler
-This executable is meant to take the electric fields produced by [CUPRAD](../CUPRAD/README.md). The electric fields are partitioned and each processor computes its part of TDSE's. The results from different processors are stored in temporary files. THese files are then merged into the main archive by Pythonic script `post_processing/merge.py`.
+This executable is meant to take the electric fields produced by [CUPRAD](../CUPRAD/README.md). The electric fields are partitioned and each processor computes its part of TDSE's. The results from different processors are stored in temporary files. THese files are then merged into the main archive by Pythonic script `python/merge.py`.
 
 
 ## Interactive CTDSE (Pythonic interface to the dynamic library)
