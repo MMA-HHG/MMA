@@ -1,5 +1,5 @@
 # Hankel transform module
-The module `Hankel_transform` provides the toolbox for computing Hankel transform in both short and long media. The main module two computational routines, which may stand independently, are `HankelTransform` and `Hankel_long`, respectively.  Addressing the long media, the module sources material constants for rare gases. It means that they are ready for a direct use. Both the routines are present in the file `Hankel_tranform.py` Although the main usage for us is in the context of the multiscale model, this module is also ready to be stand-alone application.
+The module `Hankel_transform` provides the toolbox for computing Hankel transform in both short and long media. The main module two computational routines, which may stand independently, are `HankelTransform` and `Hankel_long`, respectively.  Addressing the long media, the module sources material constants for rare gases. It means that they are ready for a direct use. Both the routines are present in the file `Hankel_transform.py` Although the main usage for us is in the context of the multiscale model, this module is also ready to be stand-alone application.
 
 This documentation provides a transition between the mathematical formulation in the main manuscript and the Pythonic implementation. The manuscript provides details about theoretical background, while technical details about the implementation are directly in the documentation within the module.
 
@@ -9,12 +9,12 @@ This does not use any specific requirements for the versions of libraries. We no
 This is the script that calls the `Hankel_long` routine in the context of the multiscale model. It
 1) prepares the data from the hdf5-output defined by the 1D-TDSE module;
 2) orchestrates the parallelisation with the help of the [`multiprocessing` module](https://docs.python.org/3/library/multiprocessing.html),
-3) stores the ouputs in the hdf5-archive.
+3) stores the outputs in a separate hdf5-archive, `results_Hankel.h5` (see below).
 
 This script also provides an example how to use the `Hankel_long` routine in general. It additionally shows how to reconstruct a single class reconstructed from partial results computed in parallel.
 
 ### Merging the data
-Because Hankel transform can be computed more times on the same data (different spectral and radial resolution), test it without accounting for absoprtion, ...; we make default output of the `Hankel_long_medium_parallel_cluster.py` script to be `results_Hankel.h5`. In thew case the data are packed together with all the results in the main archive specified in `msg.tmp`, please use the small script [`copy_results_to_main.py`](copy_results_to_main.py).
+Because Hankel transform can be computed more times on the same data (different spectral and radial resolution), test it without accounting for absoprtion, ...; we make default output of the `Hankel_long_medium_parallel_cluster.py` script to be `results_Hankel.h5`. If the data shall be packed together with all the results in the main archive specified in `msg.tmp`, please use the small script [`copy_results_to_main.py`](copy_results_to_main.py).
 
 ## Main ideas
 
@@ -103,4 +103,4 @@ The input class contains all the neccessary grids and the source term, $`[\wideh
 * `static`: the source term is fully available as a numpy array,
 * `dynamic`: only the hdf5 dataset within the input file is provided and the data are read on-the-fly during the integration. This approach saves a lot of RAM memory by avoiding to load the data in advance. We have not observed any notable performance issues in this case.
 
-The output class again contains outputs sorted with their grids. Please see the class `FSource_provider` to find how the generator is constructed. It is designed to easily allow users to implement new data-streams according to their needs.
+The output class again contains outputs sorted with their grids. Please see the class `FSources_provider` to find how the generator is constructed. It is designed to easily allow users to implement new data-streams according to their needs.
